@@ -26,7 +26,7 @@ All releases: https://github.com/voku/PHPDoctor/releases
 ### Install via "composer require"
 
 ```shell
-composer require-dev voku/phpdoctor
+composer require --dev voku/phpdoctor
 ```
 
 ### Quick Start
