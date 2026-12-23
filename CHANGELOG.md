@@ -1,5 +1,10 @@
 # Changelog
 
+### 0.8.2 (2026-12-23)
+
+- fix: start `vendor/bin/phpdoctor` when PHPDoctor is installed via Composer; it stopped with a fatal error because it only looked for its own `vendor` directory (the PHAR was not affected)
+- docs: correct the install command to `composer require --dev voku/phpdoctor`
+
 ### 0.8.1 (2026-12-23)
 
 - deps: update `voku/simple-php-code-parser` to `~0.22.0`
