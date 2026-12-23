@@ -18,7 +18,12 @@ use Symfony\Component\Console\Application;
 
     /** @noinspection UsingInclusionOnceReturnValueInspection */
     /** @noinspection UsingInclusionReturnValueInspection */
-    $devOrPharLoader = require_once __DIR__ . '/../vendor/autoload.php';
+    $devOrPharAutoloadFile = __DIR__ . '/../vendor/autoload.php';
+    if (!\is_file($devOrPharAutoloadFile)) {
+        // installed as a dependency: "vendor/voku/phpdoctor/bin/" -> "vendor/autoload.php"
+        $devOrPharAutoloadFile = __DIR__ . '/../../../autoload.php';
+    }
+    $devOrPharLoader = require_once $devOrPharAutoloadFile;
     $devOrPharLoader->unregister();
 
     $requireProjectAutoloaderIfNeeded = static function (string $autoloadFile): void {
