@@ -62,11 +62,26 @@ jobs:
         run: |
           php phpdoctor.phar analyse --help
 
+      # A release that is published by hand also pushes its tag. Its notes must not be replaced.
+      - name: Check for existing release notes
+        id: release_notes
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release_tag.outputs.tag }}
+        run: |
+          notes="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[] | select(.tag_name == env.TAG) | .body // ""')"
+          if [ -n "$notes" ]; then
+            echo "generate=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "generate=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.release_tag.outputs.tag }}
           files: phpdoctor.phar
-          generate_release_notes: ${{ toJSON(github.event_name == 'push') }}
+          generate_release_notes: ${{ toJSON(steps.release_notes.outputs.generate == 'true') }}
           # Allow retry runs for an existing tag to replace the previously uploaded PHAR asset.
           overwrite_files: true
